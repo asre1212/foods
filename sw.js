@@ -1,4 +1,4 @@
-const CACHE = "taste-gazette-v2";
+const CACHE = "taste-gazette-v3";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -11,7 +11,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("taste-gazette-") && key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
