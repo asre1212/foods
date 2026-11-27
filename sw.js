@@ -1,4 +1,4 @@
-const CACHE = "taste-gazette-v4";
+const CACHE = "taste-gazette-v5";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
