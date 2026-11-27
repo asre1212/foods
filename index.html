@@ -582,6 +582,7 @@
         <div class="settings-title">Export backup</div>
         <div class="settings-desc">Download a small JSON backup of all categories and rankings. Photos are exported separately below.</div>
         <button class="btn" id="exportData" type="button">Download JSON</button>
+        <button class="btn" id="autoBackupBtn" type="button">Auto Backup</button>
       </div>
       <div class="settings-row">
         <div class="settings-title">Export photo pack</div>
@@ -617,6 +618,7 @@
   </div>
 
   <script src="./photo-sync.js"></script>
+  <script src="./auto-backup.js"></script>
   <script>
     const STORAGE_KEY = "taste-gazette-v2";
     const ALL_ID = "__all__";
@@ -913,9 +915,17 @@
       }
       return structuredClone(starterData);
     }
+    const autoBackup=window.AutoBackup.create({
+      id:"taste-gazette",name:"Taste Gazette",
+      read:()=>{const raw=localStorage.getItem(STORAGE_KEY);const current=raw===null?state:JSON.parse(raw);return {categories:current.categories};},
+      validate:raw=>{const validated=normalize(raw);if(!validated)throw new Error("Invalid Taste Gazette recovery copy.");return {categories:validated.categories};},
+      apply:raw=>{const next=normalize({...state,...raw});if(!next)throw new Error("Invalid Taste Gazette recovery copy.");localStorage.setItem(STORAGE_KEY,JSON.stringify(next));state=next;render();return true;}
+    });
+    document.getElementById("autoBackupBtn").onclick=()=>autoBackup.open();
     function save() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        autoBackup.capture();
       } catch (error) {
         console.warn("Saving failed.", error);
         alert("Storage is full, so this change was not saved. Remove a few photos or export a backup.");

@@ -1,9 +1,9 @@
-const CACHE = "taste-gazette-v3";
+const CACHE = "taste-gazette-v4";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(["./", "./index.html", "./photo-sync.js"]))
+      .then((cache) => cache.addAll(["./", "./index.html", "./photo-sync.js", "./auto-backup.js"]))
       .then(() => self.skipWaiting())
   );
 });
